@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Site (format, analyze, tests)
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/mackosal/qi_jaspr-devcontainer:1
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site checks
+        run: bash scripts/check_web.sh
+
+  stub:
+    name: Stub, contract, fixtures, tokens
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/mackosal/qi_jaspr-devcontainer:1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stub and e2e code checks
+        run: bash scripts/check_stub.sh
+      - name: Generated files are up to date
+        run: bash scripts/check_contract.sh
+
+  e2e:
+    name: End-to-end (Docker stack + Playwright)
+    runs-on: ubuntu-24.04
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.6"
+      - name: End-to-end tests
+        run: bash scripts/check_e2e.sh

@@ -1,0 +1,19 @@
+{
+  "name": "qi_jaspr Jaspr + Python stub",
+  "image": "ghcr.io/mackosal/qi_jaspr-devcontainer:1",
+  "remoteUser": "ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "forwardPorts": [8080, 8081, 8000],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dart-code.dart-code",
+        "ms-python.python",
+        "charliermarsh.ruff"
+      ]
+    }
+  },
+  "postCreateCommand": "cd app/jaspr && dart pub get && dart run build_runner build --delete-conflicting-outputs && cd ../../stub && uv sync && cd ../e2e && uv sync"
+}

@@ -1,0 +1,47 @@
+[project]
+name = "gateway-stub"
+version = "0.1.0"
+description = "In-memory stand-in for the backend gateway, used to develop and test the qi_jaspr site."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.167.0",
+    "python-multipart==0.0.34",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.18.1",
+    "jsonschema==4.26.0",
+    "openapi-spec-validator==0.9.0",
+    "pytest==9.2.0",
+    "pyyaml==6.0.4",
+    "ruff==0.17.7",
+    "schemathesis==4.35.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["gateway_stub"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"

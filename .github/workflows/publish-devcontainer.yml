@@ -1,0 +1,47 @@
+name: Dev Container Image
+
+on:
+  pull_request:
+    branches: [ master ]
+    paths:
+      - .devcontainer/Dockerfile
+      - .github/workflows/publish-devcontainer.yml
+      - scripts/build_devcontainer_image.sh
+      - scripts/publish_devcontainer_image.sh
+  push:
+    branches: [ master ]
+    paths:
+      - .devcontainer/Dockerfile
+      - .github/workflows/publish-devcontainer.yml
+      - scripts/build_devcontainer_image.sh
+      - scripts/publish_devcontainer_image.sh
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      # Every repository builds and checks the image. Only the template
+      # repository publishes it, as the shared image that projects created from
+      # the template use. A project that publishes its own image replaces this ID
+      # with its repository ID (`gh api repos/<owner>/<repo> -q .id`).
+      # TEMPLATE_REPOSITORY_ID: set after the GitHub repository is created.
+      PUBLISH: ${{ github.repository_id == 'TEMPLATE_REPOSITORY_ID' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test toolchain image
+        run: bash scripts/build_devcontainer_image.sh
+      - name: Log in to GHCR
+        if: env.PUBLISH == 'true'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Publish versioned image
+        if: env.PUBLISH == 'true'
+        run: bash scripts/publish_devcontainer_image.sh "$GITHUB_REPOSITORY" "$GITHUB_SHA"

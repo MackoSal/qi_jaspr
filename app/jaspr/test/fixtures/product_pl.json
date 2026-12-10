@@ -1,0 +1,18 @@
+{
+  "alternates": {
+    "en": "green-tea",
+    "pl": "herbata-zielona"
+  },
+  "description_md": "Herbata z małej plantacji, suszona **12 godzin**.\n\n- bez dodatków\n- puszka z blachy",
+  "id": "p-tea",
+  "image_url": "/images/products/p-tea.svg",
+  "kind": "physical",
+  "lead_time_days": null,
+  "name": "Herbata zielona 100 g",
+  "price": {
+    "amount_minor": 2900,
+    "currency": "PLN"
+  },
+  "slug": "herbata-zielona",
+  "summary": "Liście z wiosennego zbioru."
+}

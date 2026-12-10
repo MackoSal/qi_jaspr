@@ -1,0 +1,10 @@
+# `dart test` runs the VM tests. The tests in test/browser/ need Chrome:
+#   CHROME_EXECUTABLE=/path/to/chrome dart test -p chrome test/browser
+platforms: [vm]
+override_platforms:
+  chrome:
+    settings:
+      headless: true
+      # CI runs the tests as root in a container, where Chrome refuses to start
+      # with its sandbox enabled.
+      arguments: --no-sandbox

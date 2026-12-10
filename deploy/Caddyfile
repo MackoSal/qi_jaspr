@@ -1,0 +1,22 @@
+# Reverse proxy in front of the site: one origin for pages and API.
+#   /api/*  -> the gateway (here: the stub)
+#   rest    -> the Jaspr server
+# Upstreams come from the environment (see docker-compose.yml).
+{
+	auto_https off
+	admin off
+}
+
+:8080 {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	handle /api/* {
+		reverse_proxy {$GATEWAY_UPSTREAM}
+	}
+	handle {
+		reverse_proxy {$WEB_UPSTREAM}
+	}
+}

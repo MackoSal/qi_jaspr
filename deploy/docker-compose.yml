@@ -1,0 +1,63 @@
+# Local stack of the site. Run from the repository root.
+#
+#   docker compose -f deploy/docker-compose.yml --profile full up --build
+#       proxy + site (production image) + stub at http://localhost:8080
+#
+#   docker compose -f deploy/docker-compose.yml --profile dev up --build
+#       proxy + stub; run the site on the host with hot reload:
+#       bash scripts/dev_web.sh        (jaspr serve on port 8081)
+#
+# Every service is a development/test stand-in: the stub keeps all data in
+# memory and uses demo credentials.
+name: qi_jaspr
+
+services:
+  stub:
+    profiles: [full, dev]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.stub
+    environment:
+      STUB_ALLOWED_ORIGINS: http://localhost:8080
+      STUB_SECURE_COOKIES: "0"
+      STUB_WEBHOOK_SECRET: dev-webhook-secret
+    ports:
+      - "127.0.0.1:8000:8000"  # the site under `jaspr serve` calls it from the host
+
+  web:
+    profiles: [full]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      GATEWAY_URL: http://stub:8000
+      PUBLIC_BASE_URL: http://localhost:8080
+    depends_on:
+      stub:
+        condition: service_healthy
+
+  proxy:
+    profiles: [full]
+    image: caddy:2.11.9
+    environment:
+      GATEWAY_UPSTREAM: stub:8000
+      WEB_UPSTREAM: web:8080
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [web, stub]
+
+  proxy-dev:
+    profiles: [dev]
+    image: caddy:2.11.9
+    environment:
+      GATEWAY_UPSTREAM: stub:8000
+      WEB_UPSTREAM: host.docker.internal:8081
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on: [stub]

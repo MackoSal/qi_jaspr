@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "author": {
+        "name": "Anna Nowak"
+      },
+      "excerpt": "Od liści do naparu w kilku krokach.",
+      "published_at": "2026-11-20T09:00:00Z",
+      "slug": "jak-parzyc-herbate",
+      "title": "Jak parzyć herbatę"
+    },
+    {
+      "author": {
+        "name": "Jan Kowalski"
+      },
+      "excerpt": "Krótko o szkliwie na ceramice.",
+      "published_at": "2026-10-05T09:00:00Z",
+      "slug": "czym-jest-glazura",
+      "title": "Czym jest glazura"
+    }
+  ]
+}

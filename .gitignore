@@ -1,0 +1,41 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.history
+.svn/
+
+# IntelliJ related - enable if you use it
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Dart / Jaspr (pub, build_runner, jaspr build)
+**/doc/api/
+**/.dart_tool/
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Python (uv virtual environments and tool caches; stub/, e2e/, scripts/)
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# Playwright output of the end-to-end tests (e2e/)
+e2e/test-results/
+e2e/playwright-report/
+
+# Local AI planning workspace (see GEMINI.md)
+tmp_ai_tools/
+
+# Local AI tool settings
+.claude/*
+!.claude/skills/
+.cursorrules

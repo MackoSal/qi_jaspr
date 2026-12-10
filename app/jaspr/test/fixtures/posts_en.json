@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "author": {
+        "name": "Anna Nowak"
+      },
+      "excerpt": "From leaves to a cup in a few steps.",
+      "published_at": "2026-11-20T09:00:00Z",
+      "slug": "how-to-brew-tea",
+      "title": "How to brew tea"
+    },
+    {
+      "author": {
+        "name": "Jan Kowalski"
+      },
+      "excerpt": "A short note on the glassy coat of ceramics.",
+      "published_at": "2026-10-05T09:00:00Z",
+      "slug": "what-is-a-glaze",
+      "title": "What is a glaze"
+    }
+  ]
+}

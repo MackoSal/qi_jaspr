@@ -1,0 +1,24 @@
+# Production image of the site: an ahead-of-time compiled Jaspr server on an
+# empty base image. Build from the repository root:
+#   docker build -f deploy/Dockerfile.web -t qi_jaspr-web .
+#
+# Keep the Dart SDK and Jaspr CLI versions in sync with .devcontainer/Dockerfile
+# (jaspr_builder 0.23.5 does not resolve on Dart 3.14).
+FROM dart:3.13.4 AS build
+ARG JASPR_CLI_VERSION=0.23.5
+RUN dart pub global activate jaspr_cli ${JASPR_CLI_VERSION}
+
+WORKDIR /src
+COPY app/jaspr/pubspec.yaml app/jaspr/pubspec.lock ./
+RUN dart pub get
+COPY app/jaspr/ ./
+RUN dart pub get --offline && dart pub global run jaspr_cli:jaspr build
+
+FROM scratch
+# Shared libraries and CA certificates the compiled Dart executable needs.
+COPY --from=build /runtime/ /
+COPY --from=build /src/build/jaspr/ /app/
+WORKDIR /app
+ENV PORT=8080
+EXPOSE 8080
+CMD ["/app/app"]

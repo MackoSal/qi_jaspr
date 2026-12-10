@@ -1,0 +1,18 @@
+{
+  "alternates": {
+    "en": "green-tea",
+    "pl": "herbata-zielona"
+  },
+  "description_md": "Tea from a small plantation, dried for **12 hours**.\n\n- no additives\n- tin can",
+  "id": "p-tea",
+  "image_url": "/images/products/p-tea.svg",
+  "kind": "physical",
+  "lead_time_days": null,
+  "name": "Green tea 100 g",
+  "price": {
+    "amount_minor": 2900,
+    "currency": "PLN"
+  },
+  "slug": "green-tea",
+  "summary": "Leaves from the spring harvest."
+}

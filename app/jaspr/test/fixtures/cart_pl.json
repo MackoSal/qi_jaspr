@@ -1,0 +1,39 @@
+{
+  "count": 3,
+  "items": [
+    {
+      "kind": "physical",
+      "line_total": {
+        "amount_minor": 5800,
+        "currency": "PLN"
+      },
+      "name": "Herbata zielona 100 g",
+      "product_id": "p-tea",
+      "quantity": 2,
+      "slug": "herbata-zielona",
+      "unit_price": {
+        "amount_minor": 2900,
+        "currency": "PLN"
+      }
+    },
+    {
+      "kind": "course",
+      "line_total": {
+        "amount_minor": 19900,
+        "currency": "PLN"
+      },
+      "name": "Kurs fotografii online",
+      "product_id": "p-course",
+      "quantity": 1,
+      "slug": "kurs-fotografii",
+      "unit_price": {
+        "amount_minor": 19900,
+        "currency": "PLN"
+      }
+    }
+  ],
+  "total": {
+    "amount_minor": 25700,
+    "currency": "PLN"
+  }
+}

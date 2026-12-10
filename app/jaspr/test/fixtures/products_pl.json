@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "p-tea",
+      "image_url": "/images/products/p-tea.svg",
+      "kind": "physical",
+      "name": "Herbata zielona 100 g",
+      "price": {
+        "amount_minor": 2900,
+        "currency": "PLN"
+      },
+      "slug": "herbata-zielona",
+      "summary": "Liście z wiosennego zbioru."
+    },
+    {
+      "id": "p-mug",
+      "image_url": "/images/products/p-mug.svg",
+      "kind": "made_to_order",
+      "name": "Kubek ceramiczny na zamówienie",
+      "price": {
+        "amount_minor": 3900,
+        "currency": "PLN"
+      },
+      "slug": "kubek-na-zamowienie",
+      "summary": "Toczony po złożeniu zamówienia."
+    },
+    {
+      "id": "p-thermo",
+      "image_url": "/images/products/p-thermo.svg",
+      "kind": "device",
+      "name": "Termometr Bluetooth",
+      "price": {
+        "amount_minor": 14900,
+        "currency": "PLN"
+      },
+      "slug": "termometr-bluetooth",
+      "summary": "Temperatura w aplikacji mobilnej."
+    },
+    {
+      "id": "p-course",
+      "image_url": "/images/products/p-course.svg",
+      "kind": "course",
+      "name": "Kurs fotografii online",
+      "price": {
+        "amount_minor": 19900,
+        "currency": "PLN"
+      },
+      "slug": "kurs-fotografii",
+      "summary": "Osiem lekcji wideo i materiały."
+    }
+  ]
+}

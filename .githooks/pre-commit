@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Pre-commit hook for qi_jaspr
+# Runs the same fast checks as CI: the site (format, analyze, tests), the stub
+# and e2e code (ruff, tests), and the generated files (contract, fixtures,
+# design tokens). The end-to-end tests are too slow for a hook; run them with
+# bash scripts/check_e2e.sh, CI runs them on every push.
+#
+# Install: git config core.hooksPath .githooks
+#
+# Skip (emergency only): git commit --no-verify
+
+set -euo pipefail
+
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m'
+
+errors=0
+
+step() {
+  printf "${YELLOW}► %s${NC}\n" "$1"
+}
+
+pass() {
+  printf "${GREEN}  ✓ %s${NC}\n" "$1"
+}
+
+fail() {
+  printf "${RED}  ✗ %s${NC}\n" "$1"
+  errors=$((errors + 1))
+}
+
+if [ -f "app/jaspr/pubspec.yaml" ]; then
+  step "bash scripts/check_web.sh"
+  if bash scripts/check_web.sh 2>&1; then
+    pass "Site checks"
+  else
+    fail "Site checks — see the lines marked ✗ above"
+  fi
+fi
+
+if [ -f "stub/pyproject.toml" ]; then
+  step "bash scripts/check_stub.sh"
+  if bash scripts/check_stub.sh 2>&1; then
+    pass "Stub and e2e code checks"
+  else
+    fail "Stub and e2e code checks — see the lines marked ✗ above"
+  fi
+
+  step "bash scripts/check_contract.sh"
+  if bash scripts/check_contract.sh 2>&1; then
+    pass "Contract, fixtures, and design tokens"
+  else
+    fail "Generated files are stale or invalid — run the command printed above"
+  fi
+fi
+
+echo ""
+if [ "$errors" -gt 0 ]; then
+  printf "${RED}Pre-commit failed with %d error(s). Fix and retry.${NC}\n" "$errors"
+  exit 1
+else
+  printf "${GREEN}All pre-commit checks passed.${NC}\n"
+fi

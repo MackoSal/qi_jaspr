@@ -1,0 +1,14 @@
+{
+  "lead": "Przykładowa strona firmowa zbudowana na szablonie qi_jaspr: blog, sklep, kursy i konto klienta w dwóch językach.",
+  "sections": [
+    {
+      "body_md": "Na **blogu** dzielimy się tym, czego uczymy się w pracowni. Wpisy edytuje zespół w panelu treści, a strona pobiera je przez API.",
+      "title": "Wiedza"
+    },
+    {
+      "body_md": "Produkty gotowe, robione na zamówienie, urządzenia i kursy online. Płatność odbywa się na stronie operatora płatności.",
+      "title": "Sklep"
+    }
+  ],
+  "title": "Rzemiosło, wiedza i technologia"
+}

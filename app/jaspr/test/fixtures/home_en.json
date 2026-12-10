@@ -1,0 +1,14 @@
+{
+  "lead": "An example company website built on the qi_jaspr template: blog, shop, courses and a customer account in two languages.",
+  "sections": [
+    {
+      "body_md": "On the **blog** we share what we learn in the workshop. The team edits posts in a content panel, and the site loads them through the API.",
+      "title": "Knowledge"
+    },
+    {
+      "body_md": "Ready-made products, made-to-order goods, devices and online courses. Payment happens on the payment provider's page.",
+      "title": "Shop"
+    }
+  ],
+  "title": "Craft, knowledge and technology"
+}

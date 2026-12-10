@@ -1,0 +1,119 @@
+{
+  "home": {
+    "pl": {
+      "title": "Rzemiosło, wiedza i technologia",
+      "lead": "Przykładowa strona firmowa zbudowana na szablonie qi_jaspr: blog, sklep, kursy i konto klienta w dwóch językach.",
+      "sections": [
+        {
+          "title": "Wiedza",
+          "body_md": "Na **blogu** dzielimy się tym, czego uczymy się w pracowni. Wpisy edytuje zespół w panelu treści, a strona pobiera je przez API."
+        },
+        {
+          "title": "Sklep",
+          "body_md": "Produkty gotowe, robione na zamówienie, urządzenia i kursy online. Płatność odbywa się na stronie operatora płatności."
+        }
+      ]
+    },
+    "en": {
+      "title": "Craft, knowledge and technology",
+      "lead": "An example company website built on the qi_jaspr template: blog, shop, courses and a customer account in two languages.",
+      "sections": [
+        {
+          "title": "Knowledge",
+          "body_md": "On the **blog** we share what we learn in the workshop. The team edits posts in a content panel, and the site loads them through the API."
+        },
+        {
+          "title": "Shop",
+          "body_md": "Ready-made products, made-to-order goods, devices and online courses. Payment happens on the payment provider's page."
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "p-tea",
+      "kind": "physical",
+      "slug": { "pl": "herbata-zielona", "en": "green-tea" },
+      "name": { "pl": "Herbata zielona 100 g", "en": "Green tea 100 g" },
+      "summary": { "pl": "Liście z wiosennego zbioru.", "en": "Leaves from the spring harvest." },
+      "description_md": {
+        "pl": "Herbata z małej plantacji, suszona **12 godzin**.\n\n- bez dodatków\n- puszka z blachy",
+        "en": "Tea from a small plantation, dried for **12 hours**.\n\n- no additives\n- tin can"
+      },
+      "price_minor": 2900,
+      "lead_time_days": null,
+      "image_url": "/images/products/p-tea.svg"
+    },
+    {
+      "id": "p-mug",
+      "kind": "made_to_order",
+      "slug": { "pl": "kubek-na-zamowienie", "en": "made-to-order-mug" },
+      "name": { "pl": "Kubek ceramiczny na zamówienie", "en": "Made-to-order ceramic mug" },
+      "summary": { "pl": "Toczony po złożeniu zamówienia.", "en": "Made on the wheel after you order." },
+      "description_md": {
+        "pl": "Kubek wykonujemy dopiero po zamówieniu, dlatego trzeba na niego poczekać.",
+        "en": "We make the mug only after you order, so it takes a while."
+      },
+      "price_minor": 3900,
+      "lead_time_days": 14,
+      "image_url": "/images/products/p-mug.svg"
+    },
+    {
+      "id": "p-thermo",
+      "kind": "device",
+      "slug": { "pl": "termometr-bluetooth", "en": "bluetooth-thermometer" },
+      "name": { "pl": "Termometr Bluetooth", "en": "Bluetooth thermometer" },
+      "summary": { "pl": "Temperatura w aplikacji mobilnej.", "en": "Temperature in the mobile app." },
+      "description_md": {
+        "pl": "Termometr łączy się przez **Bluetooth Low Energy** z aplikacją mobilną, w której go konfigurujesz.",
+        "en": "The thermometer connects over **Bluetooth Low Energy** to the mobile app, where you configure it."
+      },
+      "price_minor": 14900,
+      "lead_time_days": null,
+      "image_url": "/images/products/p-thermo.svg"
+    },
+    {
+      "id": "p-course",
+      "kind": "course",
+      "slug": { "pl": "kurs-fotografii", "en": "photography-course" },
+      "name": { "pl": "Kurs fotografii online", "en": "Online photography course" },
+      "summary": { "pl": "Osiem lekcji wideo i materiały.", "en": "Eight video lessons and handouts." },
+      "description_md": {
+        "pl": "Dostęp do kursu pojawia się na koncie po opłaceniu zamówienia.",
+        "en": "Access to the course appears in your account once the order is paid."
+      },
+      "price_minor": 19900,
+      "lead_time_days": null,
+      "image_url": "/images/products/p-course.svg"
+    }
+  ],
+  "posts": [
+    {
+      "slug": { "pl": "jak-parzyc-herbate", "en": "how-to-brew-tea" },
+      "title": { "pl": "Jak parzyć herbatę", "en": "How to brew tea" },
+      "excerpt": { "pl": "Od liści do naparu w kilku krokach.", "en": "From leaves to a cup in a few steps." },
+      "body_md": {
+        "pl": "## Czego potrzebujesz\n\nLiści, wody i cierpliwości.\n\n## Kroki\n\n1. Podgrzej wodę.\n2. Zalej liście.\n3. Odczekaj trzy minuty.",
+        "en": "## What you need\n\nLeaves, water and patience.\n\n## Steps\n\n1. Heat the water.\n2. Pour it over the leaves.\n3. Wait three minutes."
+      },
+      "published_at": "2026-11-20T09:00:00Z",
+      "author": { "name": "Anna Nowak" }
+    },
+    {
+      "slug": { "pl": "czym-jest-glazura", "en": "what-is-a-glaze" },
+      "title": { "pl": "Czym jest glazura", "en": "What is a glaze" },
+      "excerpt": { "pl": "Krótko o szkliwie na ceramice.", "en": "A short note on the glassy coat of ceramics." },
+      "body_md": {
+        "pl": "Glazura to **szklista powłoka** na ceramice. Powstaje podczas wypalania w piecu.",
+        "en": "A glaze is a **glassy coat** on ceramics. It forms when the piece is fired in a kiln."
+      },
+      "published_at": "2026-10-05T09:00:00Z",
+      "author": { "name": "Jan Kowalski" }
+    }
+  ],
+  "users": [
+    { "id": "u-demo", "email": "demo@example.com", "password": "demo1234", "name": "Demo", "scenario": null },
+    { "id": "u-slow", "email": "slow@example.com", "password": "demo1234", "name": "Slow", "scenario": "slow" },
+    { "id": "u-down", "email": "down@example.com", "password": "demo1234", "name": "Down", "scenario": "down" }
+  ]
+}

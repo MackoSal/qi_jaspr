@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "id": "p-tea",
+      "image_url": "/images/products/p-tea.svg",
+      "kind": "physical",
+      "name": "Green tea 100 g",
+      "price": {
+        "amount_minor": 2900,
+        "currency": "PLN"
+      },
+      "slug": "green-tea",
+      "summary": "Leaves from the spring harvest."
+    },
+    {
+      "id": "p-mug",
+      "image_url": "/images/products/p-mug.svg",
+      "kind": "made_to_order",
+      "name": "Made-to-order ceramic mug",
+      "price": {
+        "amount_minor": 3900,
+        "currency": "PLN"
+      },
+      "slug": "made-to-order-mug",
+      "summary": "Made on the wheel after you order."
+    },
+    {
+      "id": "p-thermo",
+      "image_url": "/images/products/p-thermo.svg",
+      "kind": "device",
+      "name": "Bluetooth thermometer",
+      "price": {
+        "amount_minor": 14900,
+        "currency": "PLN"
+      },
+      "slug": "bluetooth-thermometer",
+      "summary": "Temperature in the mobile app."
+    },
+    {
+      "id": "p-course",
+      "image_url": "/images/products/p-course.svg",
+      "kind": "course",
+      "name": "Online photography course",
+      "price": {
+        "amount_minor": 19900,
+        "currency": "PLN"
+      },
+      "slug": "photography-course",
+      "summary": "Eight video lessons and handouts."
+    }
+  ]
+}

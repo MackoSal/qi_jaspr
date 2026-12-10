@@ -1,0 +1,13 @@
+.git
+.idea
+.vscode
+**/.dart_tool
+**/build
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+e2e/test-results
+e2e/playwright-report
+tmp_ai_tools

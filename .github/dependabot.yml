@@ -1,0 +1,31 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /.devcontainer
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule:
+      interval: weekly
+  - package-ecosystem: pub
+    directory: /app/jaspr
+    schedule:
+      interval: weekly
+    # Jaspr packages are pinned together and upgraded by hand (TEMPLATE_TODO.md).
+    ignore:
+      - dependency-name: "jaspr*"
+      - dependency-name: "build_runner"
+      - dependency-name: "build_web_compilers"
+  - package-ecosystem: uv
+    directory: /stub
+    schedule:
+      interval: weekly
+  - package-ecosystem: uv
+    directory: /e2e
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

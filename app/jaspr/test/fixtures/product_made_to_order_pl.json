@@ -1,0 +1,18 @@
+{
+  "alternates": {
+    "en": "made-to-order-mug",
+    "pl": "kubek-na-zamowienie"
+  },
+  "description_md": "Kubek wykonujemy dopiero po zamówieniu, dlatego trzeba na niego poczekać.",
+  "id": "p-mug",
+  "image_url": "/images/products/p-mug.svg",
+  "kind": "made_to_order",
+  "lead_time_days": 14,
+  "name": "Kubek ceramiczny na zamówienie",
+  "price": {
+    "amount_minor": 3900,
+    "currency": "PLN"
+  },
+  "slug": "kubek-na-zamowienie",
+  "summary": "Toczony po złożeniu zamówienia."
+}

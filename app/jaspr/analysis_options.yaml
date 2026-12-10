@@ -1,0 +1,37 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - lib/**.options.dart
+    - lib/src/theme/tokens.g.dart
+
+# Jaspr-specific lint rules (analyzer plugin).
+plugins:
+  jaspr_lints:
+    version: 0.7.2
+    diagnostics:
+      prefer_html_components: true
+      sort_children_last: true
+      styles_ordering: true
+
+linter:
+  rules:
+    # Correctness
+    - avoid_dynamic_calls
+    - cancel_subscriptions
+    - unawaited_futures
+    # Safety & clarity
+    - always_declare_return_types
+    - prefer_final_locals
+    - only_throw_errors
+    # Style
+    - prefer_single_quotes
+    - directives_ordering
+
+formatter:
+  page_width: 120
+  trailing_commas: preserve

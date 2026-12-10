@@ -1,0 +1,587 @@
+openapi: 3.1.0
+info:
+  title: qi_jaspr gateway API
+  version: 0.1.0
+  description: |
+    The HTTP API that the Jaspr site uses. In production it is served by the
+    gateway of the backend; in this template it is served by the stub in
+    `stub/`. Every path is under `/api`, which the reverse proxy routes to the
+    gateway.
+
+    Conventions:
+    - Money is an integer amount in minor units (grosze, cents) plus an ISO 4217
+      currency code.
+    - Content endpoints take `lang` (`pl` or `en`) and return text in that
+      language. `alternates` maps each language to the slug of the same item.
+    - The session is an HttpOnly cookie set by `POST /api/auth/login`; the cart
+      is an HttpOnly cookie set on the first `POST /api/cart/items`. Their names
+      are an implementation detail of the gateway: the site only forwards the
+      `Cookie` header.
+    - Actions that a plain HTML form can trigger accept
+      `application/x-www-form-urlencoded` and answer `303 See Other`, so the site
+      works without JavaScript. `POST /api/cart/items` also accepts JSON for the
+      `@client` islands.
+    - A `POST` whose `Origin` header names another site is refused with `403`.
+servers:
+  - url: /
+tags:
+  - name: content
+  - name: auth
+  - name: cart
+  - name: orders
+  - name: payments
+
+paths:
+  /api/pages/home:
+    get:
+      tags: [content]
+      operationId: getHomePage
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: Content of the home page.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HomePage' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /api/products:
+    get:
+      tags: [content]
+      operationId: listProducts
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: All products, in catalog order.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /api/products/{slug}:
+    get:
+      tags: [content]
+      operationId: getProduct
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: One product.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/posts:
+    get:
+      tags: [content]
+      operationId: listPosts
+      parameters:
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: Published blog posts, newest first.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PostList' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /api/posts/{slug}:
+    get:
+      tags: [content]
+      operationId: getPost
+      parameters:
+        - $ref: '#/components/parameters/Slug'
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: One blog post.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Post' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      description: |
+        Signs in and redirects to `next`. On wrong credentials it redirects back
+        to the login page with `error=invalid`; when the account service is
+        unavailable, with `error=unavailable`.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/LoginForm' }
+      responses:
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/LangForm' }
+      responses:
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      responses:
+        '200':
+          description: The signed-in user.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/cart:
+    get:
+      tags: [cart]
+      operationId: getCart
+      parameters:
+        - $ref: '#/components/parameters/OptionalLang'
+      responses:
+        '200':
+          description: The cart of this browser. Empty when there is no cart cookie.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Cart' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+
+  /api/cart/items:
+    post:
+      tags: [cart]
+      operationId: addToCart
+      parameters:
+        - $ref: '#/components/parameters/OptionalLang'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AddToCart' }
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/AddToCartForm' }
+      responses:
+        '200':
+          description: JSON request; the updated cart.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Cart' }
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/cart/items/{product_id}/remove:
+    post:
+      tags: [cart]
+      operationId: removeFromCart
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/BackForm' }
+      responses:
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/checkout:
+    post:
+      tags: [orders]
+      operationId: checkout
+      description: |
+        Creates an order from the cart and redirects to the payment provider.
+        Redirects to the login page when nobody is signed in and back to the
+        cart when it is empty.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/LangForm' }
+      responses:
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      responses:
+        '200':
+          description: Orders of the signed-in user, newest first.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderList' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/orders/{order_id}:
+    get:
+      tags: [orders]
+      operationId: getOrder
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: One order of the signed-in user.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/fake-pay/{order_id}:
+    get:
+      tags: [payments]
+      operationId: fakePayPage
+      description: |
+        Stub only. Stands in for the hosted payment page of a real provider
+        (Stripe, Przelewy24, PayU). A real gateway redirects to the provider
+        instead.
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: '#/components/parameters/Lang'
+      responses:
+        '200':
+          description: An HTML page with "Pay" and "Cancel" buttons.
+          content:
+            text/html:
+              schema: { type: string }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [payments]
+      operationId: fakePayDecision
+      description: |
+        Stub only. Sends a signed `POST /api/webhooks/payments` and redirects to
+        `/{lang}/checkout/return?order={order_id}`, as a provider would.
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/FakePayForm' }
+      responses:
+        '303': { $ref: '#/components/responses/SeeOther' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/webhooks/payments:
+    post:
+      tags: [payments]
+      operationId: paymentWebhook
+      description: |
+        Called by the payment provider, never by the browser. The body is signed
+        with HMAC-SHA256 using the shared webhook secret; the hex digest is in
+        `X-Signature`. Repeating an event is harmless.
+      parameters:
+        - name: X-Signature
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaymentEvent' }
+      responses:
+        '204':
+          description: Event accepted.
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+components:
+  parameters:
+    Lang:
+      name: lang
+      in: query
+      required: true
+      schema: { $ref: '#/components/schemas/Lang' }
+    OptionalLang:
+      name: lang
+      in: query
+      required: false
+      description: Language of product names in the cart; `pl` when omitted.
+      schema: { $ref: '#/components/schemas/Lang' }
+    Slug:
+      name: slug
+      in: path
+      required: true
+      schema: { type: string }
+
+  responses:
+    SeeOther:
+      description: Redirect after a form action.
+      headers:
+        Location:
+          required: true
+          schema: { type: string }
+    BadRequest:
+      description: The request is malformed.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Nobody is signed in.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: The request came from another site (Origin check).
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: No such item.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    Lang:
+      type: string
+      enum: [pl, en]
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+
+    Money:
+      type: object
+      required: [amount_minor, currency]
+      properties:
+        amount_minor: { type: integer, minimum: 0 }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+
+    Alternates:
+      description: Slug of the same item in each language.
+      type: object
+      required: [pl, en]
+      properties:
+        pl: { type: string }
+        en: { type: string }
+
+    HomeSection:
+      type: object
+      required: [title, body_md]
+      properties:
+        title: { type: string }
+        body_md: { type: string, description: Markdown. }
+
+    HomePage:
+      type: object
+      required: [title, lead, sections]
+      properties:
+        title: { type: string }
+        lead: { type: string }
+        sections:
+          type: array
+          items: { $ref: '#/components/schemas/HomeSection' }
+
+    ProductKind:
+      type: string
+      enum: [physical, made_to_order, device, course]
+
+    ProductSummary:
+      type: object
+      required: [id, slug, kind, name, summary, price, image_url]
+      properties:
+        id: { type: string }
+        slug: { type: string }
+        kind: { $ref: '#/components/schemas/ProductKind' }
+        name: { type: string }
+        summary: { type: string }
+        price: { $ref: '#/components/schemas/Money' }
+        image_url: { type: string }
+
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductSummary'
+        - type: object
+          required: [description_md, lead_time_days, alternates]
+          properties:
+            description_md: { type: string, description: Markdown. }
+            lead_time_days:
+              description: Production time of a made-to-order product; null otherwise.
+              type: [integer, 'null']
+              minimum: 0
+            alternates: { $ref: '#/components/schemas/Alternates' }
+
+    ProductList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/ProductSummary' }
+
+    Author:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+
+    PostSummary:
+      type: object
+      required: [slug, title, excerpt, published_at, author]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+        excerpt: { type: string }
+        published_at: { type: string, format: date-time }
+        author: { $ref: '#/components/schemas/Author' }
+
+    Post:
+      allOf:
+        - $ref: '#/components/schemas/PostSummary'
+        - type: object
+          required: [body_md, alternates]
+          properties:
+            body_md: { type: string, description: Markdown. }
+            alternates: { $ref: '#/components/schemas/Alternates' }
+
+    PostList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/PostSummary' }
+
+    User:
+      type: object
+      required: [id, email, name]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        name: { type: string }
+
+    CartLine:
+      type: object
+      required: [product_id, kind, slug, name, quantity, unit_price, line_total]
+      properties:
+        product_id: { type: string }
+        kind: { $ref: '#/components/schemas/ProductKind' }
+        slug: { type: string, description: Slug in the language of the request. }
+        name: { type: string }
+        quantity: { type: integer, minimum: 1 }
+        unit_price: { $ref: '#/components/schemas/Money' }
+        line_total: { $ref: '#/components/schemas/Money' }
+
+    Cart:
+      type: object
+      required: [items, count, total]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/CartLine' }
+        count: { type: integer, minimum: 0, description: Sum of quantities. }
+        total: { $ref: '#/components/schemas/Money' }
+
+    AddToCart:
+      type: object
+      required: [product_id, quantity]
+      properties:
+        product_id: { type: string }
+        quantity: { type: integer, minimum: 1, maximum: 99 }
+
+    AddToCartForm:
+      type: object
+      required: [product_id, quantity, back]
+      properties:
+        product_id: { type: string }
+        quantity: { type: integer, minimum: 1, maximum: 99 }
+        back: { type: string, description: Site path to redirect to. }
+
+    BackForm:
+      type: object
+      required: [back]
+      properties:
+        back: { type: string, description: Site path to redirect to. }
+
+    LangForm:
+      type: object
+      required: [lang]
+      properties:
+        lang: { $ref: '#/components/schemas/Lang' }
+
+    LoginForm:
+      type: object
+      required: [email, password, lang]
+      properties:
+        email: { type: string }
+        password: { type: string }
+        lang: { $ref: '#/components/schemas/Lang' }
+        next: { type: string, description: Site path to open after signing in. }
+
+    OrderStatus:
+      type: string
+      enum: [pending, paid, cancelled]
+
+    Order:
+      type: object
+      required: [id, status, items, total, created_at]
+      properties:
+        id: { type: string }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/CartLine' }
+        total: { $ref: '#/components/schemas/Money' }
+        created_at: { type: string, format: date-time }
+
+    OrderList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Order' }
+
+    FakePayForm:
+      type: object
+      required: [action, lang]
+      properties:
+        action: { type: string, enum: [pay, cancel] }
+        lang: { $ref: '#/components/schemas/Lang' }
+
+    PaymentEvent:
+      type: object
+      required: [order_id, status]
+      properties:
+        order_id: { type: string }
+        status: { type: string, enum: [paid, cancelled] }
