@@ -4,29 +4,95 @@ A ready starting point for company websites: landing pages, a blog, a shop with 
 
 All business logic lives in a separate backend behind one gateway API. The template includes a **stub** of that gateway (Python, FastAPI), so the site runs and is tested on its own.
 
-## Start here
+To start a new website from this template, follow [docs/NEW_PROJECT.md](docs/NEW_PROJECT.md).
 
-1. [Create a repository from the template](docs/NEW_PROJECT.md) and clone it.
-2. Open it in the [Dev Container](docs/DEVELOPMENT_CONTAINER.md), or install Dart 3.13, `jaspr_cli` 0.23.5, `uv`, Docker, and Chrome.
-3. Run the whole site: `docker compose -f deploy/docker-compose.yml --profile full up --build`, then open <http://localhost:8080>. Demo account: `demo@example.com` / `demo1234`.
-4. Enable the pre-commit hook: `git config core.hooksPath .githooks`.
-5. [Explore the repository](docs/START_HERE.md) and change the first page.
+## Run the site
+
+All commands run from the repository root.
+
+### Option A: the whole site in Docker (only Docker needed)
+
+```bash
+docker compose -f deploy/docker-compose.yml --profile full up --build
+```
+
+Open <http://localhost:8080> and sign in with the demo account `demo@example.com` / `demo1234`. This builds and runs the same images as production: the proxy, the Jaspr server (compiled ahead of time), and the stub. The first build takes about 3 minutes. Stop it with `Ctrl+C`, or with `docker compose -f deploy/docker-compose.yml --profile full down` when it runs in the background (`up -d`).
+
+### Option B: develop with hot reload
+
+Needs Docker, Dart SDK 3.13, and the Jaspr CLI (`dart pub global activate jaspr_cli 0.23.5`), or the [Dev Container](docs/DEVELOPMENT_CONTAINER.md), which has everything.
+
+```bash
+docker compose -f deploy/docker-compose.yml --profile dev up --build   # terminal 1: proxy + stub
+bash scripts/dev_web.sh                                                # terminal 2: site with hot reload
+```
+
+Open <http://localhost:8080>. After you save a Dart file, reload the page to see the change. Stop both with `Ctrl+C`.
+
+| Address | What answers |
+| --- | --- |
+| <http://localhost:8080> | the site through the proxy: use this one, pages and `/api/*` on one origin |
+| <http://localhost:8000/api/products?lang=pl> | the stub directly (API only) |
+| <http://localhost:8081> | `jaspr serve` directly (option B); `/api/*` does not work here |
+
+### Run the checks
+
+```bash
+git config core.hooksPath .githooks   # once: the fast checks run before every commit
+bash scripts/check_web.sh             # site: format, analyze, tests (needs Dart and Chrome)
+bash scripts/check_stub.sh            # stub and e2e code (needs uv)
+bash scripts/check_contract.sh        # contract, fixtures, design tokens (needs uv)
+bash scripts/check_e2e.sh             # whole stack in Docker + Playwright (needs Docker and uv)
+```
+
+What each layer checks: [testing/README.md](testing/README.md).
+
+## Repository layout
+
+```text
+qi_jaspr/
+├── app/jaspr/          The website: Jaspr (Dart), rendered on the server
+│   ├── lib/app.dart        routes: /pl/..., /en/..., redirect of /, 404
+│   ├── lib/src/pages/      one component per page (home, blog, shop, product, cart, account, ...)
+│   ├── lib/src/components/ shared components; client/ = @client islands (cart badge, add to cart)
+│   ├── lib/src/layout/     page frame: <html lang>, SEO tags, header, footer
+│   ├── lib/src/i18n/       languages, interface texts PL/EN, money and date format, site paths
+│   ├── lib/src/api/        client of the gateway API and its data models
+│   ├── lib/src/theme/      global styles and design tokens (generated)
+│   ├── test/               unit, gateway-client, and server-rendering tests; browser/ = island tests
+│   └── web/                static files: favicon, images, robots.txt
+├── stub/               Stand-in for the backend gateway (Python, FastAPI): data in memory, tests
+├── contract/           openapi.yaml: the API between the site and the gateway
+├── deploy/             Dockerfiles (site, stub), Caddy proxy, docker-compose.yml
+├── e2e/                End-to-end tests in a real browser (Playwright, Python)
+├── design/             Design tokens (tokens.json) and the design-tool workflow
+├── scripts/            Check scripts for the hook and CI, generators, rename_project.py
+├── docs/               Guides: START_HERE, NEW_PROJECT, DEVELOPMENT_CONTAINER
+├── testing/            What each test layer checks
+├── .devcontainer/      Toolchain image shared by the Dev Container and CI
+├── .github/            CI workflows, Dependabot, Copilot instructions
+├── .githooks/          pre-commit hook
+└── AGENTS.md           Architecture and rules for developers and AI agents
+```
+
+How the parts work together and where to make a typical change: [docs/START_HERE.md](docs/START_HERE.md).
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    browser["Browser"]
-    proxy["Reverse proxy<br/>deploy/Caddyfile"]
-    site["Jaspr server (SSR)<br/>app/jaspr"]
-    gateway["Gateway API<br/>stub/ here, real backend later"]
-    contract[("contract/openapi.yaml")]
-    browser --> proxy
-    proxy -->|"/api/*"| gateway
-    proxy -->|"pages"| site
-    site -->|"REST + forwarded Cookie"| gateway
-    contract -.->|"defines"| gateway
-    contract -.->|"defines"| site
+```text
+                         ┌──────────────────────────────┐
+  Browser ──────────────►│ reverse proxy (deploy/Caddy) │
+                         └───────┬──────────────┬───────┘
+                         /api/*  │              │  all other paths (pages)
+                                 ▼              ▼
+                 ┌────────────────────┐   ┌────────────────────────────┐
+                 │ gateway API        │◄──│ Jaspr server (app/jaspr)   │
+                 │ stub/ here,        │   │ renders HTML on request,   │
+                 │ real backend later │   │ forwards the browser's     │
+                 └────────────────────┘   │ Cookie + Accept-Language   │
+                           ▲              └────────────────────────────┘
+                           │ both follow
+                 contract/openapi.yaml
 ```
 
 - The **site** renders pages and nothing else: no session, no prices, no payment state. It forwards the browser's cookies to the gateway, which decides who the user is.
@@ -48,13 +114,6 @@ Details and rules are in [AGENTS.md](AGENTS.md); the research behind the choices
 | Checkout, fake payment provider, signed webhook, order status page | `cart_pages.dart`, stub |
 | 404 and 503 pages with the right status, cache headers for public and personal pages | `page_base.dart`, `lib/src/http/` |
 | Design tokens as CSS custom properties | `design/tokens/tokens.json`, `scripts/generate_tokens.py` |
-
-## Quality and testing
-
-- `bash scripts/check_web.sh`, `bash scripts/check_stub.sh`, `bash scripts/check_contract.sh` run in the pre-commit hook and in CI.
-- `bash scripts/check_e2e.sh` builds the Docker stack and runs Playwright against it; CI runs it on every push.
-
-What each layer checks: [testing/README.md](testing/README.md).
 
 ## Markdown files
 
