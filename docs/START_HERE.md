@@ -52,6 +52,8 @@ bash scripts/dev_web.sh                                                # jaspr s
 
 Open <http://localhost:8080>. The proxy sends `/api/*` to the stub and pages to `jaspr serve`; a saved Dart file shows up after a reload of the page.
 
+In VS Code, the same with the debugger: run the task **Stub + proxy (dev)**, then **F5** (*Site (Jaspr)*, needs the `schultek.jaspr-code` extension). The Jaspr extension passes arguments but no environment variables, so `.vscode/launch.json` gives the settings as `--dart-define-server=GATEWAY_URL=...`; `AppConfig` reads them when the environment variables are not set. The extension also shows *component scopes* (which components run on the server only and which also in the browser) and converts pasted HTML into Jaspr code.
+
 ## Files not to edit by hand
 
 - `app/jaspr/lib/*.options.dart` (git-ignored; `dart run build_runner build`)

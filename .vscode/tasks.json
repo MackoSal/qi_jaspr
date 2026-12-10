@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Stub + proxy (dev)",
+      "detail": "Starts the stub and the proxy (docker compose profile dev) for F5 or scripts/dev_web.sh; the site is at http://localhost:8080",
+      "type": "shell",
+      "command": "docker compose -f deploy/docker-compose.yml --profile dev up --build --detach --wait",
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop stub + proxy (dev)",
+      "type": "shell",
+      "command": "docker compose -f deploy/docker-compose.yml --profile dev down",
+      "problemMatcher": []
+    }
+  ]
+}

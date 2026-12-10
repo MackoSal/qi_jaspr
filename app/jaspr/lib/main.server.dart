@@ -1,7 +1,8 @@
 /// The entrypoint for the **server**: renders every page on request.
 ///
-/// Configuration comes from environment variables (see [AppConfig]); a missing
-/// variable stops the start with a list of everything that is missing.
+/// Configuration comes from environment variables, or from
+/// `--dart-define-server` when started from VS Code (see [AppConfig]); a missing
+/// setting stops the start with a list of everything that is missing.
 library;
 
 import 'dart:io';
@@ -16,7 +17,7 @@ import 'src/site.dart';
 void main() {
   final AppConfig config;
   try {
-    config = AppConfig.fromEnvironment(Platform.environment);
+    config = AppConfig.fromEnvironment(Platform.environment, defines: AppConfig.compiledDefines);
   } on ConfigException catch (e) {
     stderr.writeln(e);
     exit(78); // EX_CONFIG

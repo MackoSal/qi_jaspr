@@ -29,6 +29,8 @@ bash scripts/dev_web.sh                                                # termina
 
 Open <http://localhost:8080>. After you save a Dart file, reload the page to see the change. Stop both with `Ctrl+C`.
 
+**In VS Code with the debugger:** install the recommended extensions (VS Code offers them; the Jaspr extension is `schultek.jaspr-code`), run the task **Stub + proxy (dev)** (*Terminal → Run Task*), then press **F5** (*Site (Jaspr)*). It starts `jaspr serve` on port 8081 with breakpoints in server and browser code; open <http://localhost:8080>. The settings are in `.vscode/launch.json`.
+
 | Address | What answers |
 | --- | --- |
 | <http://localhost:8080> | the site through the proxy: use this one, pages and `/api/*` on one origin |

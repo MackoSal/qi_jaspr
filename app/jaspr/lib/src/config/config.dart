@@ -1,4 +1,10 @@
-/// Settings of the site, read once at start from environment variables.
+/// Settings of the site, read once at start.
+///
+/// Each setting comes from an environment variable (production, Docker,
+/// `scripts/dev_web.sh`) or, when that is not set, from a compile-time define
+/// (`--dart-define-server=NAME=value`). The defines exist for the VS Code Jaspr
+/// extension, whose launch configuration can pass arguments but no environment
+/// (see `.vscode/launch.json`).
 class AppConfig {
   const AppConfig({required this.gatewayUrl, required this.publicBaseUrl});
 
@@ -15,14 +21,22 @@ class AppConfig {
     'PUBLIC_BASE_URL': 'public URL of the site, e.g. http://localhost:8080',
   };
 
-  /// Reads the settings. Throws [ConfigException] that names every missing or
-  /// invalid variable at once, so a misconfigured start fails in one go.
-  factory AppConfig.fromEnvironment(Map<String, String> env) {
+  /// Values given with `--dart-define-server` when the server was compiled.
+  static const compiledDefines = {
+    'GATEWAY_URL': String.fromEnvironment('GATEWAY_URL'),
+    'PUBLIC_BASE_URL': String.fromEnvironment('PUBLIC_BASE_URL'),
+  };
+
+  /// Reads the settings from [env], falling back to [defines]. Throws
+  /// [ConfigException] that names every missing or invalid variable at once,
+  /// so a misconfigured start fails in one go.
+  factory AppConfig.fromEnvironment(Map<String, String> env, {Map<String, String> defines = const {}}) {
     final problems = <String>[];
     Uri? parse(String name) {
-      final raw = env[name]?.trim() ?? '';
+      final fromEnv = env[name]?.trim() ?? '';
+      final raw = fromEnv.isNotEmpty ? fromEnv : (defines[name]?.trim() ?? '');
       if (raw.isEmpty) {
-        problems.add('$name is not set (${variables[name]})');
+        problems.add('$name is not set: neither an environment variable nor --dart-define-server (${variables[name]})');
         return null;
       }
       final uri = Uri.tryParse(raw);

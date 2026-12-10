@@ -10,6 +10,7 @@
     "vscode": {
       "extensions": [
         "dart-code.dart-code",
+        "schultek.jaspr-code",
         "ms-python.python",
         "charliermarsh.ruff"
       ]

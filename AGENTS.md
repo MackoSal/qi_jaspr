@@ -138,6 +138,7 @@ git config core.hooksPath .githooks
 
 - Required tools: Dart SDK 3.13.x, `jaspr_cli` 0.23.5 (`dart pub global activate jaspr_cli 0.23.5`), `uv`, Docker with Compose, and Chrome for the browser tests. Versions are pinned in `.devcontainer/Dockerfile`.
 - Run the site with hot reload: `docker compose -f deploy/docker-compose.yml --profile dev up --build`, then `bash scripts/dev_web.sh`, and open <http://localhost:8080>.
+- In VS Code (people): the task **Stub + proxy (dev)** and **F5** (*Site (Jaspr)*, extension `schultek.jaspr-code`) do the same with the debugger attached. The launch configuration passes `GATEWAY_URL` and `PUBLIC_BASE_URL` as `--dart-define-server`, because the extension cannot set environment variables; keep `.vscode/launch.json` in sync when settings change.
 - Run the production build locally: `docker compose -f deploy/docker-compose.yml --profile full up --build`.
 - Demo account of the stub: `demo@example.com` / `demo1234`.
 

@@ -87,6 +87,14 @@ void main() {
       expect(config.gatewayUrl, Uri.parse('http://stub:8000'));
       expect(config.publicBaseUrl, 'https://example.com');
     });
+    test('falls back to --dart-define-server values, environment wins', () {
+      final config = AppConfig.fromEnvironment(
+        {'PUBLIC_BASE_URL': 'https://env.example'},
+        defines: {'GATEWAY_URL': 'http://define:8000', 'PUBLIC_BASE_URL': 'https://define.example'},
+      );
+      expect(config.gatewayUrl, Uri.parse('http://define:8000'));
+      expect(config.publicBaseUrl, 'https://env.example');
+    });
     test('names every missing or invalid variable at once', () {
       expect(
         () => AppConfig.fromEnvironment({'PUBLIC_BASE_URL': 'not a url'}),

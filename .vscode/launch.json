@@ -1,0 +1,26 @@
+{
+  // F5 = "Site (Jaspr)": runs `jaspr serve` through the Jaspr extension
+  // (schultek.jaspr-code) with the Dart debugger attached to the server and to
+  // the browser code (two debug sessions).
+  //
+  // Start the stub and the proxy first: run the task "Stub + proxy (dev)"
+  // (Terminal > Run Task), then open http://localhost:8080.
+  //
+  // The extension passes `args` but no environment, so the settings go in as
+  // --dart-define-server (read by AppConfig when the variables are not set).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Site (Jaspr)",
+      "type": "jaspr",
+      "request": "launch",
+      "cwd": "app/jaspr",
+      "args": [
+        "--port",
+        "8081",
+        "--dart-define-server=GATEWAY_URL=http://localhost:8000",
+        "--dart-define-server=PUBLIC_BASE_URL=http://localhost:8080"
+      ]
+    }
+  ]
+}
