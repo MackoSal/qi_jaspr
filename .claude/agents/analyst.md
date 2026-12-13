@@ -12,7 +12,7 @@ Plans built on incomplete requirements produce implementations that miss the tar
 
 <repository>
 - Read the parts of `AGENTS.md` that concern your task before you start; it is the source of truth for this repository.
-- Requirements and specs go to `tmp_ai_tools/specs/`; earlier decisions are in `NOTATKI_JASPR.md` (Polish) and `AGENTS.md`.
+- Requirements and specs go to `tmp_ai_tools/specs/`; earlier decisions are in `AGENTS.md`.
 </repository>
 
 <constraints>

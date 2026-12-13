@@ -98,7 +98,7 @@ Hooks append one line per use of a skill, an agent/subagent, or a slash command 
 ### Documentation language
 
 - Preserve the existing language of each documentation file when editing it. Do not translate a file or change its language unless the user explicitly asks for that change.
-- Write new repository documentation in English by default, unless the user requests another language. `NOTATKI_JASPR.md` holds the template's research notes in Polish.
+- Write new repository documentation in English by default, unless the user requests another language.
 
 ### Git identity
 
@@ -153,7 +153,6 @@ git config core.hooksPath .githooks
 - `scripts/README.md` - helper and check scripts.
 - `design/` - design tokens and the design workflow.
 - `RELEASES_AND_BRANCHING.md`, `CONTRIBUTING.md`, `SECURITY.md`, `TEMPLATE_TODO.md`.
-- `NOTATKI_JASPR.md` - research notes behind the template's decisions (Polish).
 - `AI_TOOLS_HELPERS.md` - skills (`.claude/skills/`) and role agents (`.claude/agents/`) for Claude Code and GitHub Copilot.
 
 ## 5. Development Environment

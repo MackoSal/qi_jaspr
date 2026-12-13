@@ -103,7 +103,7 @@ How the parts work together and where to make a typical change: [docs/START_HERE
 - **Payments** go through the provider's page and are confirmed only by the provider's signed webhook to the gateway. The stub imitates this with a fake provider page.
 - The **contract** (`contract/openapi.yaml`) is the API both sides follow. The stub is tested against it, its answers become the site's test fixtures, and the end-to-end tests run the whole stack.
 
-Details and rules are in [AGENTS.md](AGENTS.md); the research behind the choices is in [NOTATKI_JASPR.md](NOTATKI_JASPR.md) (Polish).
+Details and rules are in [AGENTS.md](AGENTS.md).
 
 ## What the demo shows
 
@@ -133,7 +133,6 @@ Details and rules are in [AGENTS.md](AGENTS.md); the research behind the choices
 | [`AI_TOOLS_HELPERS.md`](AI_TOOLS_HELPERS.md) | Both | Skills and role agents for Claude Code and GitHub Copilot, and how to use them (EN/PL). |
 | [`.claude/skills/`](.claude/skills/) | AI | Skills: `SKILL.md` per folder; also seen by Copilot through `.github/skills`. |
 | [`.claude/agents/`](.claude/agents/) | AI | Role agents (architect, planner, critic, reviewer, ...). |
-| [`NOTATKI_JASPR.md`](NOTATKI_JASPR.md) | Human | Research notes and decisions behind the template (Polish). |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Human | Contribution expectations and checks before a pull request. |
 | [`SECURITY.md`](SECURITY.md) | Both | Reporting vulnerabilities; the stub is never deployed. |
 | [`RELEASES_AND_BRANCHING.md`](RELEASES_AND_BRANCHING.md) | Both | Branching rules and the release state. |

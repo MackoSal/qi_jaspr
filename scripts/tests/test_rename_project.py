@@ -72,7 +72,7 @@ class RenameProjectTests(unittest.TestCase):
         self.assertTrue((self.root / "docs/my_site_extra.md").is_file())
         for path in (".devcontainer/devcontainer.json", ".github/workflows/ci.yml"):
             self.assertIn(f"{IMAGE}:1", (self.root / path).read_text(encoding="utf-8"), path)
-        for unchanged in ("docs/NEW_PROJECT.md", "NOTATKI_JASPR.md"):
+        for unchanged in ("docs/NEW_PROJECT.md",):
             self.assertEqual(
                 (self.root / unchanged).read_bytes(), (SOURCE_ROOT / unchanged).read_bytes()
             )
@@ -83,8 +83,8 @@ class RenameProjectTests(unittest.TestCase):
         leftovers = []
         for path in self._files():
             rel = path.relative_to(self.root)
-            if rel.as_posix() in {"scripts/rename_project.py", "docs/NEW_PROJECT.md",
-                                  "NOTATKI_JASPR.md"} or rel.parts[:2] == ("scripts", "tests"):
+            if rel.as_posix() in {"scripts/rename_project.py", "docs/NEW_PROJECT.md"} \
+                    or rel.parts[:2] == ("scripts", "tests"):
                 continue
             try:
                 text = path.read_text(encoding="utf-8")

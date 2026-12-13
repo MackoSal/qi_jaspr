@@ -4,9 +4,8 @@
 Replaces the template name in every tracked text file (Dart package name,
 imports, Docker Compose project, local image tags, documentation) and renames
 tracked paths that contain it. Kept as they are: the shared toolchain image
-(ghcr.io/mackosal/qi_jaspr-devcontainer), the rename command itself, the guide
-for creating a project (docs/NEW_PROJECT.md), and the template's research notes
-(NOTATKI_JASPR.md).
+(ghcr.io/mackosal/qi_jaspr-devcontainer), the rename command itself, and the
+guide for creating a project (docs/NEW_PROJECT.md).
 
 Changes files on purpose. Use --dry-run to only list the planned changes.
 
@@ -28,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKIP_PARTS = {".git", ".dart_tool", "build", ".venv", "__pycache__"}
 SHARED_TOOLCHAIN_IMAGE = "ghcr.io/mackosal/qi_jaspr-devcontainer"
 # These keep describing the template, so the script never edits them.
-UNCHANGED_FILES = {Path("docs/NEW_PROJECT.md"), Path("NOTATKI_JASPR.md")}
+UNCHANGED_FILES = {Path("docs/NEW_PROJECT.md")}
 
 
 def project_files() -> list[Path]:

@@ -28,12 +28,12 @@ python3 scripts/rename_project.py qi_jaspr <new_name>
 
 Optionally run the script's own tests first: `python3 -m unittest discover -s scripts/tests -v`.
 
-The script keeps the shared toolchain image name (`ghcr.io/mackosal/qi_jaspr-devcontainer`), this guide, and the template's research notes unchanged.
+The script keeps the shared toolchain image name (`ghcr.io/mackosal/qi_jaspr-devcontainer`) and this guide unchanged.
 
 ## 4. Check the result
 
 ```bash
-git grep -n qi_jaspr -- ':!docs/NEW_PROJECT.md' ':!NOTATKI_JASPR.md' ':!scripts/'
+git grep -n qi_jaspr -- ':!docs/NEW_PROJECT.md' ':!scripts/'
 git config core.hooksPath .githooks
 bash scripts/check_web.sh && bash scripts/check_stub.sh && bash scripts/check_contract.sh
 bash scripts/check_e2e.sh

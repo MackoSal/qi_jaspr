@@ -12,7 +12,7 @@ Inaccurate documentation is worse than no documentation -- it actively misleads.
 
 <repository>
 - Read the parts of `AGENTS.md` that concern your task before you start; it is the source of truth for this repository.
-- Repository documentation is in English, except `NOTATKI_JASPR.md` (Polish); keep the language of a file when editing it.
+- Repository documentation is in English; keep the language of a file when editing it.
 - When files are added or moved, keep the Markdown table in `README.md`, `scripts/README.md`, and `testing/README.md` consistent.
 </repository>
 

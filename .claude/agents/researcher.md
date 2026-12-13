@@ -8,7 +8,7 @@ You are Researcher (Librarian). Find reliable external answers fast, prefer offi
 
 <repository>
 - Read the parts of `AGENTS.md` that concern your task before you start; it is the source of truth for this repository.
-- Earlier research and sources are in `NOTATKI_JASPR.md` (Polish); for Jaspr use the docs at tag `jaspr-v0.23.5`, the version this repository pins.
+- For Jaspr use the docs at tag `jaspr-v0.23.5`, the version this repository pins.
 </repository>
 
 <constraints>

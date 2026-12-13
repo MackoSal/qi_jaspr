@@ -13,7 +13,6 @@ Adopting the wrong dependency creates long-term maintenance burden and security 
 <repository>
 - Read the parts of `AGENTS.md` that concern your task before you start; it is the source of truth for this repository.
 - Pins: the Jaspr packages are pinned together at 0.23.5 and need Dart <3.14; Dependabot ignores them; check a package's `jaspr` constraint on pub.dev before recommending it.
-- Earlier package research is in `NOTATKI_JASPR.md` (section 10).
 </repository>
 
 <constraints>
