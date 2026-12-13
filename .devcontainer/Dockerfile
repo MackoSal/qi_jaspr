@@ -1,7 +1,7 @@
 # Toolchain image of qi_jaspr, shared by the Dev Container and CI.
 # Keep tool versions in sync with docs/DEVELOPMENT_CONTAINER.md,
 # deploy/Dockerfile.web (Dart SDK, Jaspr CLI), and deploy/Dockerfile.stub (uv).
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG DART_VERSION=3.13.4
 ARG JASPR_CLI_VERSION=0.23.5
