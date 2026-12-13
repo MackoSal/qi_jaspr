@@ -6,9 +6,10 @@ Helper scripts, run from the repository root. Some also run in the pre-commit ho
 | --- | --- |
 | `check_web.sh` | Checks the site in `app/jaspr`: format, analyze, VM tests, browser tests. Only checks. Hook and the `web` CI job. |
 | `check_stub.sh` | Checks `stub/` and `e2e/` code: ruff, stub tests with contract validation and fuzzing. Only checks. Hook and the `stub` CI job. |
-| `check_contract.sh` | Checks that the contract is valid and the fixtures and design tokens are up to date. Only checks. Hook and the `stub` CI job. |
+| `check_contract.sh` | Checks that the contract is valid, the fixtures and design tokens are up to date, and the AI agent files are valid. Only checks. Hook and the `stub` CI job. |
 | `check_e2e.sh` | Starts the Docker stack and runs the Playwright tests. Only checks. `e2e` CI job. |
 | `dev_web.sh` | Runs the site with hot reload (`jaspr serve` on port 8081) behind the `dev` Compose profile. |
+| `check_agent_files.py` | Checks the skills in `.claude/skills/` and role agents in `.claude/agents/` (frontmatter, names, the `.github/skills` link). Only checks. Called by `check_contract.sh`. |
 | `generate_tokens.py` | Writes `app/jaspr/lib/src/theme/tokens.g.dart` from `design/tokens/tokens.json`; `--check` only compares. |
 | `build_devcontainer_image.sh` | Builds the Dev Container image and checks its tools. Used by `publish-devcontainer.yml`. |
 | `publish_devcontainer_image.sh` | Pushes that image to GHCR. Used by `publish-devcontainer.yml`. |

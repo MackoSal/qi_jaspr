@@ -29,7 +29,8 @@ Chrome comes from `CHROME_EXECUTABLE`, or `google-chrome`/`chromium` on `PATH`. 
 
 - `contract/openapi.yaml` is a valid OpenAPI document;
 - `app/jaspr/test/fixtures/*.json` equal what the stub answers now;
-- `app/jaspr/lib/src/theme/tokens.g.dart` matches `design/tokens/tokens.json`.
+- `app/jaspr/lib/src/theme/tokens.g.dart` matches `design/tokens/tokens.json`;
+- the skills and role agents in `.claude/` have valid frontmatter, and `.github/skills` links to `.claude/skills`.
 
 ## 4. End to end: `bash scripts/check_e2e.sh`
 

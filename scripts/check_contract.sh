@@ -4,7 +4,8 @@
 #   - app/jaspr/test/fixtures/*.json match what the stub answers now
 #     (stub/tools/export_fixtures.py --check);
 #   - app/jaspr/lib/src/theme/tokens.g.dart matches design/tokens/tokens.json
-#     (scripts/generate_tokens.py --check).
+#     (scripts/generate_tokens.py --check);
+#   - the AI agent files in .claude/ are valid (scripts/check_agent_files.py).
 # Only checks: it never changes tracked files.
 #
 # Usage: bash scripts/check_contract.sh
@@ -30,6 +31,7 @@ run() {
 run uv run --project stub openapi-spec-validator contract/openapi.yaml
 run uv run --directory stub python tools/export_fixtures.py --check
 run python3 scripts/generate_tokens.py --check
+run python3 scripts/check_agent_files.py
 
 if [ "$errors" -gt 0 ]; then
   echo "check_contract: $errors check(s) failed" >&2

@@ -72,7 +72,8 @@ qi_jaspr/
 ├── docs/               Guides: START_HERE, NEW_PROJECT, DEVELOPMENT_CONTAINER
 ├── testing/            What each test layer checks
 ├── .devcontainer/      Toolchain image shared by the Dev Container and CI
-├── .github/            CI workflows, Dependabot, Copilot instructions
+├── .claude/            AI skills (skills/) and role agents (agents/) for Claude Code and Copilot
+├── .github/            CI workflows, Dependabot, Copilot instructions, skills link
 ├── .githooks/          pre-commit hook
 └── AGENTS.md           Architecture and rules for developers and AI agents
 ```
@@ -126,10 +127,12 @@ Details and rules are in [AGENTS.md](AGENTS.md); the research behind the choices
 | [`README.md`](README.md) | Both | Overview, start path, architecture, and this list. |
 | [`AGENTS.md`](AGENTS.md) | Both | Source of truth for architecture, constraints, working rules, and quality checks. |
 | [`CLAUDE.md`](CLAUDE.md) | AI (Claude Code) | Tells Claude Code to follow `AGENTS.md`. |
-| [`GEMINI.md`](GEMINI.md) | AI (Gemini) | Gemini-specific instructions and links to task workflows. |
+| [`GEMINI.md`](GEMINI.md) | AI (Gemini) | Tells Gemini to follow `AGENTS.md`; working rules for Gemini. |
 | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | AI (GitHub Copilot) | Tells GitHub Copilot to follow `AGENTS.md`. |
 | [`.claude/skills/commit-message/SKILL.md`](.claude/skills/commit-message/SKILL.md) | AI (Claude Code) | Guidance for Conventional Commit subjects. |
-| [`AI_TOOLS_HELPERS.md`](AI_TOOLS_HELPERS.md) | Both | The AI roles and skills under `.gemini/` and how to use them. |
+| [`AI_TOOLS_HELPERS.md`](AI_TOOLS_HELPERS.md) | Both | Skills and role agents for Claude Code and GitHub Copilot, and how to use them (EN/PL). |
+| [`.claude/skills/`](.claude/skills/) | AI | Skills: `SKILL.md` per folder; also seen by Copilot through `.github/skills`. |
+| [`.claude/agents/`](.claude/agents/) | AI | Role agents (architect, planner, critic, reviewer, ...). |
 | [`NOTATKI_JASPR.md`](NOTATKI_JASPR.md) | Human | Research notes and decisions behind the template (Polish). |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Human | Contribution expectations and checks before a pull request. |
 | [`SECURITY.md`](SECURITY.md) | Both | Reporting vulnerabilities; the stub is never deployed. |

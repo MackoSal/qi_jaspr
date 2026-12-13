@@ -73,6 +73,13 @@ Never edit them by hand; regenerate them:
 
 `scripts/check_contract.sh` fails when a tracked generated file is stale.
 
+### Skills and role agents
+
+- Skills live in `.claude/skills/<name>/SKILL.md`; `.github/skills` is a symbolic link to that folder, so GitHub Copilot in VS Code reads the same files. Role agents live in `.claude/agents/<name>.md`. Both are listed in [AI_TOOLS_HELPERS.md](AI_TOOLS_HELPERS.md).
+- Skills and agents must work in any agent: they may only rely on reading the repository, asking the user, and running commands. `scripts/check_agent_files.py` (part of `check_contract.sh`) validates their frontmatter.
+- Agents write plans, specs, and drafts to `tmp_ai_tools/` (git-ignored), not to tool-specific hidden folders.
+- The `jaspr-*` skills are official Jaspr skills copied at the pinned Jaspr version; copy them again when Jaspr is upgraded.
+
 ### Documentation language
 
 - Preserve the existing language of each documentation file when editing it. Do not translate a file or change its language unless the user explicitly asks for that change.
@@ -116,7 +123,7 @@ git config core.hooksPath .githooks
 | --- | --- | --- | --- |
 | Site: format, analyze, VM and browser tests | `bash scripts/check_web.sh` | yes | `web` |
 | Stub and e2e code: ruff, stub tests, contract fuzzing | `bash scripts/check_stub.sh` | yes | `stub` |
-| Contract valid; fixtures and design tokens up to date | `bash scripts/check_contract.sh` | yes | `stub` |
+| Contract valid; fixtures, design tokens, and AI agent files valid | `bash scripts/check_contract.sh` | yes | `stub` |
 | Whole stack in Docker + Playwright | `bash scripts/check_e2e.sh` | no (slow) | `e2e` |
 | Rename script tests | `python3 -m unittest discover -s scripts/tests -v` | no | no (by hand) |
 | Dev Container image | `bash scripts/build_devcontainer_image.sh` | no | `publish-devcontainer.yml` |
@@ -132,7 +139,7 @@ git config core.hooksPath .githooks
 - `design/` - design tokens and the design workflow.
 - `RELEASES_AND_BRANCHING.md`, `CONTRIBUTING.md`, `SECURITY.md`, `TEMPLATE_TODO.md`.
 - `NOTATKI_JASPR.md` - research notes behind the template's decisions (Polish).
-- `AI_TOOLS_HELPERS.md` - AI roles and skills under `.gemini/`.
+- `AI_TOOLS_HELPERS.md` - skills (`.claude/skills/`) and role agents (`.claude/agents/`) for Claude Code and GitHub Copilot.
 
 ## 5. Development Environment
 

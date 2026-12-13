@@ -32,10 +32,11 @@ __pycache__/
 e2e/test-results/
 e2e/playwright-report/
 
-# Local AI planning workspace (see GEMINI.md)
+# Local AI workspace: plans, specs, drafts (see AI_TOOLS_HELPERS.md)
 tmp_ai_tools/
 
 # Local AI tool settings
 .claude/*
 !.claude/skills/
+!.claude/agents/
 .cursorrules
