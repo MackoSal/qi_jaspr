@@ -15,6 +15,9 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: ghcr.io/mackosal/qi_jaspr-devcontainer:1
+      # The image's default user is `ubuntu`; the runner's workspace and
+      # file-command paths are owned by root, so jobs run as root.
+      options: --user root
     env:
       CI: "true"
     steps:
@@ -27,6 +30,9 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: ghcr.io/mackosal/qi_jaspr-devcontainer:1
+      # The image's default user is `ubuntu`; the runner's workspace and
+      # file-command paths are owned by root, so jobs run as root.
+      options: --user root
     steps:
       - uses: actions/checkout@v4
       - name: Stub and e2e code checks
