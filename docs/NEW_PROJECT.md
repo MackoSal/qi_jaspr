@@ -54,3 +54,20 @@ The only `qi_jaspr` left should be the shared toolchain image.
 - **Dev Container image:** keep the shared image, and remove the `docker` entry for `/.devcontainer` from `.github/dependabot.yml`. To publish a project image instead, see [docs/DEVELOPMENT_CONTAINER.md](DEVELOPMENT_CONTAINER.md).
 - **Ownership:** replace `.github/CODEOWNERS`.
 - **Documentation:** update `README.md` and section 6 of `AGENTS.md` with the product's goals.
+- **CI:** decide which checks stay; see step 6.
+
+## 6. Decide what stays in CI
+
+The template's CI and hook check more than a website usually needs: some checks protect the template itself. Go through the table with the project owner and decide for each row. **An AI agent doing this step must ask the user about every row and must not remove or keep a check on its own.**
+
+| Check | Where it runs | Purpose | Suggestion for a website |
+| --- | --- | --- | --- |
+| `scripts/check_web.sh` | hook, CI job `web` | the site: format, analyze, tests | keep |
+| `scripts/check_stub.sh` | hook, CI job `stub` | the stub and the e2e code | keep while the stub is the site's test double |
+| `scripts/check_contract.sh`: contract, fixtures, design tokens | hook, CI job `stub` | generated files are up to date | keep |
+| `scripts/check_contract.sh`: `scripts/check_agent_files.py` | hook, CI job `stub` | the template's AI skills and role agents load correctly | **template-oriented**: usually remove the line from `check_contract.sh` (keep the script for local use, or delete it); keep it if the project edits `.claude/skills/` or `.claude/agents/` often |
+| `scripts/check_e2e.sh` | CI job `e2e` | the whole stack in Docker + Playwright | keep; later point it at the real backend instead of the stub |
+| `.github/workflows/publish-devcontainer.yml` | CI, on Dockerfile changes | builds and (in the template repository only) publishes the shared toolchain image | remove when the project keeps the shared image; keep and adapt when it publishes its own (see [docs/DEVELOPMENT_CONTAINER.md](DEVELOPMENT_CONTAINER.md)) |
+| `scripts/tests/` (rename tests) | by hand only | `scripts/rename_project.py` | delete together with the script once the project is renamed, or keep for reference |
+
+After the decisions, keep `.githooks/pre-commit`, `.github/workflows/ci.yml`, `AGENTS.md` ("Quality gates"), `testing/README.md`, and `scripts/README.md` consistent with what was kept, and run the remaining checks once to confirm they pass.

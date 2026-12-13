@@ -154,4 +154,5 @@ git config core.hooksPath .githooks
 1. Follow `docs/NEW_PROJECT.md`; preview and rename with `python3 scripts/rename_project.py qi_jaspr <new_name> --dry-run`.
 2. Point the site at the real gateway (`GATEWAY_URL`, `PUBLIC_BASE_URL`) and move the contract to the backend repository.
 3. Replace the demo pages, texts, and design tokens with the product's own.
-4. Replace this section of `AGENTS.md` with the product-specific goals and roadmap.
+4. Decide with the user which checks stay in CI and in the hook (`docs/NEW_PROJECT.md`, step 6). Some checks protect the template itself, for example `scripts/check_agent_files.py` in `check_contract.sh`. **Ask the user about each check; do not remove or keep one on your own.**
+5. Replace this section of `AGENTS.md` with the product-specific goals and roadmap.
