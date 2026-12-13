@@ -1,6 +1,7 @@
 ---
-name: plan
+name: omx-plan
 description: Use when the user wants a plan before implementing ("plan this", "how should we build X"), wants an existing plan reviewed, or the task is broad and needs scoping before code is written. Produces an actionable plan saved in tmp_ai_tools/plans/.
+disable-model-invocation: true
 ---
 
 # Plan
@@ -16,7 +17,7 @@ Turn a request into an actionable, verified work plan before any code is written
 
 - The task is a single focused fix with an obvious scope: just do it.
 - The user asks a question that can be answered directly.
-- Requirements are still unclear at the level of goals and boundaries: run the `deep-interview` skill first.
+- Requirements are still unclear at the level of goals and boundaries: run the `omx-deep-interview` skill first.
 
 ## Modes
 

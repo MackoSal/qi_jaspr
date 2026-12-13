@@ -76,9 +76,22 @@ Never edit them by hand; regenerate them:
 ### Skills and role agents
 
 - Skills live in `.claude/skills/<name>/SKILL.md`; `.github/skills` is a symbolic link to that folder, so GitHub Copilot in VS Code reads the same files. Role agents live in `.claude/agents/<name>.md`. Both are listed in [AI_TOOLS_HELPERS.md](AI_TOOLS_HELPERS.md).
+- Prefixes: `omx-` marks skills that were written for oh-my-codex; they carry `disable-model-invocation: true`, so only a person starts them. Role agents keep their original names (they came from crispy-tivi `.codex/prompts/`). Names use only lowercase letters, digits, and hyphens.
 - Skills and agents must work in any agent: they may only rely on reading the repository, asking the user, and running commands. `scripts/check_agent_files.py` (part of `check_contract.sh`) validates their frontmatter.
 - Agents write plans, specs, and drafts to `tmp_ai_tools/` (git-ignored), not to tool-specific hidden folders.
 - The `jaspr-*` skills are official Jaspr skills copied at the pinned Jaspr version; copy them again when Jaspr is upgraded.
+
+### AI tool-use register
+
+Hooks append one line per use of a skill, an agent/subagent, or a slash command to `.claude/AI_tools_register.log` (git-ignored), so it can later be analysed what is really used:
+
+```text
+<ISO 8601 time> | skill|agent|command | <name> | requested-by: user|agent | <client>
+```
+
+- Claude Code: `.claude/settings.json` (PostToolUse on `Skill|Agent|Task`, UserPromptSubmit). Personal settings, such as enabled plugins, belong in `.claude/settings.local.json`.
+- GitHub Copilot (VS Code, CLI, cloud agent): `.github/hooks/ai-tools-register.json` (`subagentStart`, `userPromptSubmitted`). Copilot does not report skill use to hooks, so Copilot skill uses are not registered.
+- Both call `scripts/log_ai_tool_use.py`, which never blocks the agent. Agents must not write register entries by hand.
 
 ### Documentation language
 

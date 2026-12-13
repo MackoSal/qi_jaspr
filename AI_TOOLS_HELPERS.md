@@ -15,16 +15,26 @@ The repository ships **skills** (step-by-step workflows) and **role agents** (sp
 | `.claude/agents/<name>.md` | role agents (Claude agent format) | Claude Code (subagents); GitHub Copilot in VS Code (custom agents) |
 | `AGENTS.md` (via `CLAUDE.md`, `.github/copilot-instructions.md`, `GEMINI.md`) | rules of the repository | every agent |
 
-Skills load automatically when a request matches their `description`; you can also name them ("use the plan skill"). In Claude Code, start a role agent by asking for it ("ask the architect agent to review …"); in Copilot, pick it in the agent selector. Any agent can use the portable form: *"Read `.claude/agents/architect.md` and act as that role."*
+Most skills load automatically when a request matches their `description`; `omx-*` skills start only when a person asks for them (see "Names and who may start what"). In Claude Code, start a role agent by asking for it ("ask the architect agent to review …"); in Copilot, pick it in the agent selector. Any agent can use the portable form: *"Read `.claude/agents/architect.md` and act as that role."*
 
 On Windows, git may check out the `.github/skills` link as a small text file unless symbolic links are enabled (`git config core.symlinks true`, Developer Mode). Claude Code and the Copilot cloud agent are not affected; they read `.claude/skills/` directly.
+
+### Names and who may start what
+
+| Prefix | Origin | Who may start it |
+| --- | --- | --- |
+| `omx-` (skills) | written for oh-my-codex (OMX); came through crispy-tivi `.codex/skills/` and `qi_flutter`; cleaned of OMX tools, `omx-plan` and `omx-deep-interview` rewritten | **only a person**: frontmatter `disable-model-invocation: true`; in Claude Code type `/omx-plan`, in Copilot pick it from the `/` menu |
+| no prefix (role agents) | crispy-tivi `.codex/prompts/` (oh-my-codex prompts) | the person or the main agent; the Claude agent format has no switch that forbids the main agent to start them |
+| no prefix | `jaspr-*`: official Jaspr skills; `design-system`, `penpot-design-system`: crispy-tivi; `commit-message`: `qi_flutter` | the person or the agent (loaded automatically when they fit the request) |
+
+Skill and agent names may only contain lowercase letters, digits, and hyphens; a name with `_` is skipped silently by Claude Code and Copilot.
 
 ### Skills
 
 | Skill | Use it to | Example request |
 | --- | --- | --- |
-| `plan` | plan before implementing; review a plan; consensus with the architect and critic agents | "Plan the courses section." |
-| `deep-interview` | clarify a vague idea, one question at a time, into a spec | "Interview me about the newsletter feature." |
+| `omx-plan` | plan before implementing; review a plan; consensus with the architect and critic agents | "Plan the courses section." |
+| `omx-deep-interview` | clarify a vague idea, one question at a time, into a spec | "Interview me about the newsletter feature." |
 | `jaspr-fundamentals` | write Jaspr components and HTML components (official, Jaspr 0.23.5) | "Add a FAQ page component." |
 | `jaspr-pre-rendering-and-hydration` | SSR, async data, `@client`, hydration (official) | "Make the stock badge interactive." |
 | `jaspr-styling` | CSS-in-Dart styles (official) | "Style the cart table." |
@@ -32,14 +42,14 @@ On Windows, git may check out the `.github/skills` link as a small text file unl
 | `jaspr-convert-html` | turn existing HTML into Jaspr code (official) | "Convert this landing-page HTML." |
 | `design-system` | change design tokens and shared components | "Make the primary colour darker." |
 | `penpot-design-system` | build or verify design-system artifacts in Penpot | "Rebuild the Penpot token set." |
-| `visual-verdict` | score a screenshot against a reference image | "Compare the product page with the mockup." |
-| `web-clone` | recreate a section from a live URL (needs Playwright MCP) | "Recreate the pricing section of this page as a reference." |
-| `code-review-checklist` | thorough code review with severities | "Review the staged changes." |
-| `security-review-checklist` | security review (OWASP, secrets, unsafe patterns) | "Security-review the checkout flow." |
-| `ai-slop-cleaner` | remove generated noise without changing behaviour | "Clean up the comments in app/jaspr/lib." |
+| `omx-visual-verdict` | score a screenshot against a reference image | "Compare the product page with the mockup." |
+| `omx-web-clone` | recreate a section from a live URL (needs Playwright MCP) | "Recreate the pricing section of this page as a reference." |
+| `omx-code-review` | thorough code review with severities | "Review the staged changes." |
+| `omx-security-review` | security review (OWASP, secrets, unsafe patterns) | "Security-review the checkout flow." |
+| `omx-ai-slop-cleaner` | remove generated noise without changing behaviour | "Clean up the comments in app/jaspr/lib." |
 | `commit-message` | write a Conventional Commit subject from the staged diff | "Write the commit message." |
 
-Claude Code also has built-in `/code-review` and `/security-review`; the checklist skills are the repository's agent-independent versions.
+Claude Code also has built-in `/code-review` and `/security-review`; `omx-code-review` and `omx-security-review` are the repository's agent-independent checklists.
 
 ### Role agents
 
@@ -90,7 +100,7 @@ Repozytorium zawiera **skille** (procedury krok po kroku) i **agentów-role** (p
 | `.claude/agents/<nazwa>.md` | agenci-role (format Claude'a) | Claude Code (subagenci); GitHub Copilot w VS Code (custom agents) |
 | `AGENTS.md` (przez `CLAUDE.md`, `.github/copilot-instructions.md`, `GEMINI.md`) | zasady repozytorium | każdy agent |
 
-Skille ładują się same, gdy prośba pasuje do ich `description`; można je też wskazać wprost („użyj skilla plan”). W Claude Code agenta-rolę uruchamia się prośbą („poproś agenta architect o przegląd …”), w Copilocie wybiera się go z listy agentów. Każdy agent zrozumie formę przenośną: *„Przeczytaj `.claude/agents/architect.md` i działaj w tej roli.”*
+Większość skilli ładuje się sama, gdy prośba pasuje do ich `description`. Skille `omx-*` uruchamia tylko człowiek (`/omx-plan` w Claude Code, menu `/` w Copilocie), bo mają `disable-model-invocation: true`. Agenci-role pochodzą z `.codex/prompts/` w crispy-tivi. W Claude Code agenta-rolę uruchamia się prośbą („poproś agenta architect o przegląd …”), w Copilocie wybiera się go z listy agentów. Każdy agent zrozumie formę przenośną: *„Przeczytaj `.claude/agents/architect.md` i działaj w tej roli.”*
 
 Na Windowsie git może pobrać dowiązanie `.github/skills` jako mały plik tekstowy, jeśli dowiązania nie są włączone (`git config core.symlinks true`, tryb dewelopera). Nie dotyczy to Claude Code ani Copilota w chmurze, bo czytają `.claude/skills/` bezpośrednio.
 
@@ -98,8 +108,8 @@ Na Windowsie git może pobrać dowiązanie `.github/skills` jako mały plik teks
 
 Listy są w tabelach powyżej (część angielska). Najczęściej przydatne:
 
-- `plan`: plan przed implementacją, z trybem konsensusu (agenci `architect` i `critic`);
-- `deep-interview`: doprecyzowanie mglistego pomysłu pytanie po pytaniu, wynik to specyfikacja;
+- `omx-plan`: plan przed implementacją, z trybem konsensusu (agenci `architect` i `critic`);
+- `omx-deep-interview`: doprecyzowanie mglistego pomysłu pytanie po pytaniu, wynik to specyfikacja;
 - `jaspr-*`: oficjalne skille Jaspra (wersja 0.23.5) o komponentach, SSR i hydracji, stylach, interopie z JS i konwersji HTML;
 - `design-system`: zmiany tokenów designu i wspólnych komponentów.
 

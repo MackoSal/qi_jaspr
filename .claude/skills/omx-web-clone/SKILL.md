@@ -1,21 +1,22 @@
 ---
-name: web-clone
+name: omx-web-clone
 description: URL-driven website cloning with visual + functional verification
+disable-model-invocation: true
 ---
 
 <Purpose>
-Clone a target website from its URL, replicating both visual appearance and core interactive functionality. Uses Playwright MCP for live page extraction, LLM-driven code generation, and iterative verification with the `visual-verdict` skill for visual scoring.
+Clone a target website from its URL, replicating both visual appearance and core interactive functionality. Uses Playwright MCP for live page extraction, LLM-driven code generation, and iterative verification with the `omx-visual-verdict` skill for visual scoring.
 </Purpose>
 
 <Use_When>
 - User provides a target URL and wants the site replicated as working code
 - User says "clone site", "clone website", "copy webpage", or "web-clone"
 - Task requires both visual fidelity AND functional parity with the original
-- Reference is a live URL (not a static screenshot — use the `visual-verdict` skill for screenshot-only tasks)
+- Reference is a live URL (not a static screenshot — use the `omx-visual-verdict` skill for screenshot-only tasks)
 </Use_When>
 
 <Do_Not_Use_When>
-- User only has screenshot references without a live URL — use the `visual-verdict` skill directly
+- User only has screenshot references without a live URL — use the `omx-visual-verdict` skill directly
 - User wants to modify, redesign, or "improve" the site — use standard implementation flow
 - Target requires authentication, payment flows, or backend API parity — out of scope for v1
 - Multi-page / multi-route deep cloning — v1 handles single-page scope only
@@ -230,7 +231,7 @@ Compare the clone against the original across three dimensions.
 2. **Visual verification**:
    - Navigate to the clone with Playwright: `browser_navigate` to clone URL.
    - Take full-page screenshot of clone.
-   - Run the `visual-verdict` skill with: `reference_images=["target-full.png"]`, `generated_screenshot="clone-full.png"`, `category_hint="web-clone"`.
+   - Run the `omx-visual-verdict` skill with: `reference_images=["target-full.png"]`, `generated_screenshot="clone-full.png"`, `category_hint="web-clone"`.
    - The visual portion of the verdict feeds directly into the composite verdict below.
    - Visual pass threshold: **score >= 85**.
 
@@ -314,7 +315,7 @@ After each verification pass, emit a **composite web-clone verdict** JSON:
 ```
 
 Rules:
-- `visual` follows the `VisualVerdict` shape from the `visual-verdict` skill
+- `visual` follows the `VisualVerdict` shape from the `omx-visual-verdict` skill
 - `functional.tested/passed` are counts; `failures` list specific interaction failures
 - `structure.landmark_match` is `true` when all major HTML landmarks (nav, main, footer, forms) are present
 - `overall_verdict`: `pass` when visual.score >= 85 AND functional.failures is empty AND structure.landmark_match is true

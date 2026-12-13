@@ -1,6 +1,7 @@
 ---
-name: deep-interview
+name: omx-deep-interview
 description: Use when a request is vague or ambitious and the goal, scope, or acceptance criteria are unclear ("interview me", "ask me everything", "don't assume"). Runs a one-question-at-a-time clarification interview and writes a specification before planning or implementation.
+disable-model-invocation: true
 ---
 
 # Deep interview
@@ -15,7 +16,7 @@ Clarify intent before planning. Turn a vague idea into a specification that says
 
 ## Do not use when
 
-- The request already names files, behaviour, and acceptance criteria: use the `plan` skill or implement.
+- The request already names files, behaviour, and acceptance criteria: use the `omx-plan` skill or implement.
 - The user asks to skip clarification and start.
 
 ## Depth
@@ -60,4 +61,4 @@ Write the specification to `tmp_ai_tools/specs/<short-name>.md` (git-ignored) an
 ## Assumptions and open questions
 ```
 
-Then offer the next step: the `plan` skill (recommended), direct implementation for a small scope, or more questions.
+Then offer the next step: the `omx-plan` skill (recommended), direct implementation for a small scope, or more questions.

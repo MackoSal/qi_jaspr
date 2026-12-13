@@ -10,6 +10,7 @@ Helper scripts, run from the repository root. Some also run in the pre-commit ho
 | `check_e2e.sh` | Starts the Docker stack and runs the Playwright tests. Only checks. `e2e` CI job. |
 | `dev_web.sh` | Runs the site with hot reload (`jaspr serve` on port 8081) behind the `dev` Compose profile. |
 | `check_agent_files.py` | Checks the skills in `.claude/skills/` and role agents in `.claude/agents/` (frontmatter, names, the `.github/skills` link). Only checks. Called by `check_contract.sh`. |
+| `log_ai_tool_use.py` | Appends a line to `.claude/AI_tools_register.log` for each skill, agent, or slash command use. Changes only that git-ignored file. Run by the hooks in `.claude/settings.json` and `.github/hooks/ai-tools-register.json`. |
 | `generate_tokens.py` | Writes `app/jaspr/lib/src/theme/tokens.g.dart` from `design/tokens/tokens.json`; `--check` only compares. |
 | `build_devcontainer_image.sh` | Builds the Dev Container image and checks its tools. Used by `publish-devcontainer.yml`. |
 | `publish_devcontainer_image.sh` | Pushes that image to GHCR. Used by `publish-devcontainer.yml`. |

@@ -1,6 +1,7 @@
 ---
-name: visual-verdict
+name: omx-visual-verdict
 description: Structured visual QA verdict for screenshot-to-reference comparisons
+disable-model-invocation: true
 ---
 
 <Purpose>
@@ -43,14 +44,14 @@ Rules:
 
 <Threshold_And_Loop>
 - Target pass threshold is **90+**.
-- If `score < 90`, continue editing and rerun the `visual-verdict` skill before any further code edits in the next iteration.
+- If `score < 90`, continue editing and rerun the `omx-visual-verdict` skill before any further code edits in the next iteration.
 - Report the verdict in your answer with both the numeric signal (`score`, threshold pass/fail)
   and the qualitative signal (`reasoning`, `suggestions`, `next_actions`).
 </Threshold_And_Loop>
 
 <Debug_Visualization>
 When mismatch diagnosis is hard:
-1. Keep the `visual-verdict` skill as the authoritative decision.
+1. Keep the `omx-visual-verdict` skill as the authoritative decision.
 2. Use pixel-level diff tooling (pixel diff / pixelmatch overlay) as a **secondary debug aid** to localize hotspots.
 3. Convert pixel diff hotspots into concrete `differences[]` and `suggestions[]` updates.
 </Debug_Visualization>

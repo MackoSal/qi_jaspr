@@ -1,6 +1,7 @@
 ---
-name: ai-slop-cleaner
+name: omx-ai-slop-cleaner
 description: Run an anti-slop cleanup/refactor/deslop workflow
+disable-model-invocation: true
 ---
 
 # AI Slop Cleaner Skill

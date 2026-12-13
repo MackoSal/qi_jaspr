@@ -39,4 +39,9 @@ tmp_ai_tools/
 .claude/*
 !.claude/skills/
 !.claude/agents/
+# Shared project hooks; personal overrides go to .claude/settings.local.json (ignored).
+!.claude/settings.json
 .cursorrules
+
+# Runtime state of the oh-my-claudecode plugin
+.omc/

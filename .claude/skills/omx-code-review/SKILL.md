@@ -1,6 +1,7 @@
 ---
-name: code-review-checklist
+name: omx-code-review
 description: Run a comprehensive code review (checklist; Claude Code also has the built-in /code-review)
+disable-model-invocation: true
 ---
 
 # Code Review Skill

@@ -1,6 +1,7 @@
 ---
-name: security-review-checklist
+name: omx-security-review
 description: Run a comprehensive security review on code (checklist; Claude Code also has the built-in /security-review)
+disable-model-invocation: true
 ---
 
 # Security Review Skill
