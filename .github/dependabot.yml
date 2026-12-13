@@ -4,10 +4,21 @@ updates:
     directory: /.devcontainer
     schedule:
       interval: weekly
+    # The base OS release is changed by hand together with the toolchain.
+    ignore:
+      - dependency-name: "ubuntu"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: docker
     directory: /deploy
     schedule:
       interval: weekly
+    # Dart is pinned to 3.13 (jaspr_builder 0.23.5 does not resolve on 3.14) and
+    # Python to 3.12; only patch releases come automatically.
+    ignore:
+      - dependency-name: "dart"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: pub
     directory: /app/jaspr
     schedule:
