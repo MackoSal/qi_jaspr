@@ -4,7 +4,7 @@
 #
 # Keep the Dart SDK and Jaspr CLI versions in sync with .devcontainer/Dockerfile
 # (jaspr_builder 0.23.5 does not resolve on Dart 3.14).
-FROM dart:3.13.4 AS build
+FROM dart:3.14.2 AS build
 ARG JASPR_CLI_VERSION=0.23.5
 RUN dart pub global activate jaspr_cli ${JASPR_CLI_VERSION}
 
