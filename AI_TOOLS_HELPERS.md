@@ -53,6 +53,8 @@ Claude Code also has built-in `/code-review` and `/security-review`; `omx-code-r
 
 ### Role agents
 
+`architect` and `critic` always run on Claude Opus 5.5. The others have no fixed model: the agent that delegates chooses one and should take a cheaper model (for example Sonnet or Haiku) for simple tasks. Every role agent has a `<repository>` section with this repository's rules for its role, and reports open questions to the main agent instead of asking the person.
+
 | Agent | Role |
 | --- | --- |
 | `analyst` | requirements analysis before planning |
@@ -112,6 +114,10 @@ Listy są w tabelach powyżej (część angielska). Najczęściej przydatne:
 - `omx-deep-interview`: doprecyzowanie mglistego pomysłu pytanie po pytaniu, wynik to specyfikacja;
 - `jaspr-*`: oficjalne skille Jaspra (wersja 0.23.5) o komponentach, SSR i hydracji, stylach, interopie z JS i konwersji HTML;
 - `design-system`: zmiany tokenów designu i wspólnych komponentów.
+
+### Modele agentów-ról
+
+`architect` i `critic` zawsze działają na Claude Opus 5.5. Pozostali nie mają stałego modelu: wybiera go agent, który deleguje zadanie, i przy prostych zadaniach powinien wziąć tańszy model (np. Sonnet albo Haiku). Każdy agent-rola ma sekcję `<repository>` z zasadami tego repozytorium dla swojej roli i zgłasza otwarte pytania głównemu agentowi zamiast pytać człowieka.
 
 ### Gdzie agenci zapisują pracę
 

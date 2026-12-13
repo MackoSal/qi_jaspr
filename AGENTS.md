@@ -79,6 +79,8 @@ Never edit them by hand; regenerate them:
 - Prefixes: `omx-` marks skills that were written for oh-my-codex; they carry `disable-model-invocation: true`, so only a person starts them. Role agents keep their original names (they came from crispy-tivi `.codex/prompts/`). Names use only lowercase letters, digits, and hyphens.
 - Skills and agents must work in any agent: they may only rely on reading the repository, asking the user, and running commands. `scripts/check_agent_files.py` (part of `check_contract.sh`) validates their frontmatter.
 - Agents write plans, specs, and drafts to `tmp_ai_tools/` (git-ignored), not to tool-specific hidden folders.
+- Models: `architect` and `critic` always run on Claude Opus 5.5 (`model: claude-opus-5-5` in their frontmatter). The other role agents have no fixed model; the delegating agent chooses one per task and should pick a cheaper model (for example Sonnet or Haiku) when the task is simple, such as a search or a small edit.
+- Each role agent has a `<repository>` section with the rules of this repository that matter for its role; update it when those rules change. Role agents run as subagents: they cannot ask the person, so they report open questions to the main agent.
 - The `jaspr-*` skills are official Jaspr skills copied at the pinned Jaspr version; copy them again when Jaspr is upgraded.
 
 ### AI tool-use register
