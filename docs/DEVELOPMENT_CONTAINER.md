@@ -25,7 +25,7 @@ Keep a version change in all listed places in one commit.
 
 `.github/workflows/publish-devcontainer.yml` builds the image and runs a smoke test (`scripts/build_devcontainer_image.sh`) on pull requests that touch the Dockerfile or the image scripts. On `master` of the template repository it also publishes `:1` and a `:<commit-sha>` tag. `:1` is a moving tag; pin the SHA tag or a digest for a fixed environment.
 
-The workflow publishes only when the repository ID matches the one in `PUBLISH`. Set it once after creating the template repository on GitHub: `gh api repos/<owner>/<repo> -q .id`. Until the image exists, the `web` and `stub` CI jobs cannot pull it; publish it once (push to `master` or run the workflow by hand), then re-run CI.
+The workflow publishes only when the repository ID matches the one in `PUBLISH` (the template repository `MackoSal/qi_jaspr`; get an ID with `gh api repos/<owner>/<repo> -q .id`). Until the image exists, the `web` and `stub` CI jobs cannot pull it; publish it once (push to `master` or run the workflow by hand), then re-run CI.
 
 ## Publishing a project-specific image
 
