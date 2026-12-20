@@ -1,7 +1,7 @@
 # The stub gateway, for local development and end-to-end tests only. Never
 # deploy it to production. Build from the repository root:
 #   docker build -f deploy/Dockerfile.stub -t qi_jaspr-stub .
-FROM python:3.12.13-slim
+FROM python:3.12.15-slim
 COPY --from=ghcr.io/astral-sh/uv:0.11.6 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 
