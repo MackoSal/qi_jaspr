@@ -10,7 +10,7 @@ environment:
 # The Jaspr packages are pinned exactly; jaspr_builder and jaspr_test require the
 # same version as jaspr. Upgrade them together (see TEMPLATE_TODO.md).
 dependencies:
-  http: ^1.6.0
+  http: ^1.7.0
   jaspr: 0.23.5
   jaspr_router: 0.9.0
   markdown: ^7.3.0
