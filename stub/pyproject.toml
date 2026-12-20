@@ -5,7 +5,7 @@ description = "In-memory stand-in for the backend gateway, used to develop and t
 requires-python = ">=3.12"
 dependencies = [
     "fastapi==0.167.0",
-    "python-multipart==0.0.34",
+    "python-multipart==0.0.35",
     "uvicorn==0.56.0",
 ]
 
