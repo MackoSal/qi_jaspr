@@ -10,7 +10,7 @@ dev = [
     "playwright==1.65.3",
     "pytest==9.2.0",
     "pytest-playwright==0.10.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
 ]
 
 [tool.uv]
